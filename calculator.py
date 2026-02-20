@@ -1,4 +1,4 @@
-"""Simple calculator module with a known bug."""
+"""Simple calculator module."""
 
 
 def add(a: int, b: int) -> int:
@@ -17,5 +17,11 @@ def multiply(a: int, b: int) -> int:
 
 
 def divide(a: int, b: int) -> float:
-    """Divide a by b. Bug: missing zero-division check."""
+    """Divide a by b.
+
+    Raises:
+        ValueError: If b is zero.
+    """
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
     return a / b
